@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1.0.1">
+  <link rel="stylesheet" href="css/style.css?v=1.0.2">
 </head>
 <body>
 
@@ -180,7 +180,7 @@
       </div>
       <div class="bkash-info-row">
         <span class="bkash-name">সাজু</span>
-        <span class="bkash-number">০১৮১১-৩৮০৩৩৩</span>
+        <span class="bkash-number">০১৮১৯-৩৮০৩৩৩</span>
       </div>
       <div class="bkash-actions-row">
         <button id="copyBkashBtn" onclick="copyBkashNumber()" class="btn-copy-num">
@@ -202,7 +202,7 @@
     }
 
     function copyBkashNumber() {
-      const numberToCopy = "01811380333";
+      const numberToCopy = "01819380333";
       navigator.clipboard.writeText(numberToCopy).then(function() {
         const btn = document.getElementById("copyBkashBtn");
         btn.innerHTML = "✓ Number Copied!";
@@ -210,7 +210,7 @@
           btn.innerHTML = "📋 Copy bKash Number";
         }, 2000);
       }).catch(function(err) {
-        alert("bKash Number: 01811380333");
+        alert("bKash Number: 01819380333");
       });
     }
   </script>
