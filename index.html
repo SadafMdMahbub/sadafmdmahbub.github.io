@@ -1,664 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Wedding Invitation</title>
-
-    <!-- Favicon (inline SVG heart — avoids a 404 for /favicon.ico) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
-
-    <!-- Meta Tags -->
-    <meta property="og:title" content="Wedding Invitation" />
-    <meta property="og:description" content="We cordially invite you to celebrate the wedding journey of our family. Join us for Holud, Akt, Wedding & Walima ceremonies!" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sadafmdmahbub.github.io/" />
-
-    <!-- Google Fonts (preconnect lets the browser open the font servers sooner) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Amiri:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-    <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=1.4.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Day at the Bagan Bari - Family Picnic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- Loading Overlay -->
-<div id="loading-overlay">
-    <div class="loader-ring"></div>
-    <div class="loader-text">Loading...</div>
-    <div class="loader-progress"><div class="loader-progress-bar" id="progress-bar"></div></div>
-    <div class="loader-percent" id="progress-percent">0%</div>
-</div>
+  <!-- Main Mobile Container -->
+  <main class="main-container">
 
-<!-- Main App -->
-<div id="app">
-    <!-- Envelope -->
-    <div class="envelope-container" id="envelope" onclick="openEnvelope()">
-        <div class="tap-hint">Tap to Open</div>
-        <div class="envelope-half left-half"></div>
-        <div class="envelope-half right-half"></div>
-        <div class="envelope-base"></div>
+    <!-- Top Corner Leaf Vines -->
+    <svg class="corner-vine vine-left" viewBox="0 0 100 100" fill="none" stroke="#324625" stroke-width="2">
+      <path d="M0,0 Q30,10 50,40 Q60,60 80,70 M20,10 Q35,5 40,15 M35,25 Q50,20 55,30" stroke="#324625"/>
+      <path d="M15,5 C10,12 25,18 20,10 Z M30,20 C25,28 40,32 35,25 Z" fill="#324625"/>
+    </svg>
+    <svg class="corner-vine vine-right" viewBox="0 0 100 100" fill="none" stroke="#324625" stroke-width="2">
+      <path d="M0,0 Q30,10 50,40 Q60,60 80,70 M20,10 Q35,5 40,15 M35,25 Q50,20 55,30" stroke="#324625"/>
+      <path d="M15,5 C10,12 25,18 20,10 Z M30,20 C25,28 40,32 35,25 Z" fill="#324625"/>
+    </svg>
+
+    <!-- Header Section -->
+    <header class="header-area">
+      <!-- House & Trees Sketch SVG -->
+      <svg class="house-sketch" viewBox="0 0 160 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="24" width="40" height="28" fill="#f6f1e3" stroke="#324625" stroke-width="1.8"/>
+        <polygon points="54,24 80,8 106,24" fill="#f6f1e3" stroke="#324625" stroke-width="1.8"/>
+        <rect x="67" y="30" width="8" height="8" stroke="#324625" stroke-width="1.2" fill="none"/>
+        <rect x="85" y="30" width="8" height="8" stroke="#324625" stroke-width="1.2" fill="none"/>
+        <path d="M75,52 L75,41 C75,39 85,39 85,41 L85,52" stroke="#324625" stroke-width="1.2" fill="none"/>
+        <circle cx="35" cy="24" r="14" stroke="#324625" stroke-width="1.5" fill="none"/>
+        <circle cx="27" cy="32" r="12" stroke="#324625" stroke-width="1.5" fill="none"/>
+        <line x1="33" y1="36" x2="33" y2="52" stroke="#324625" stroke-width="1.8"/>
+        <circle cx="125" cy="24" r="14" stroke="#324625" stroke-width="1.5" fill="none"/>
+        <circle cx="133" cy="32" r="12" stroke="#324625" stroke-width="1.5" fill="none"/>
+        <line x1="127" y1="36" x2="127" y2="52" stroke="#324625" stroke-width="1.8"/>
+        <line x1="10" y1="52" x2="150" y2="52" stroke="#324625" stroke-width="1.5"/>
+      </svg>
+
+      <p class="sub-script-title">A Day at the</p>
+      <h1 class="main-serif-title">Bagan Bari</h1>
+
+      <!-- Transparent Cream Brush Banner -->
+      <div class="brush-banner">
+        <span class="brush-text">A day of food, fun & family memories! ♡</span>
+      </div>
+
+      <div class="heart-icon-sub">♡</div>
+    </header>
+
+    <!-- Event Itinerary Section -->
+    <section class="itinerary-area">
+      <div class="badge-oval-green">
+        Event Itinerary
+      </div>
+
+      <div class="table-card-box">
+        <table class="itinerary-table">
+          <thead>
+            <tr>
+              <th class="time-col">🕒 Time</th>
+              <th class="schedule-col">📅 Schedule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time-col">11:00 AM</td>
+              <td class="schedule-col">Welcome drinks & snacks</td>
+            </tr>
+            <tr>
+              <td class="time-col">11:30 AM – 2:00 PM</td>
+              <td class="schedule-col">Outdoor activities & games</td>
+            </tr>
+            <tr>
+              <td class="time-col">2:00 PM</td>
+              <td class="schedule-col">Lunch</td>
+            </tr>
+            <tr>
+              <td class="time-col">3:00 PM – 5:00 PM</td>
+              <td class="schedule-col">Kayaking, football & creative games</td>
+            </tr>
+            <tr>
+              <td class="time-col">5:00 PM</td>
+              <td class="schedule-col">Goodbye snacks & refreshments</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3 Cards Row: Food Menu, Activities, Entry Fees -->
+    <section class="cards-grid-three">
+
+      <!-- Food Menu Card -->
+      <article class="card-item-cream">
+        <div class="badge-pill-title">
+          <span>🍴</span> Food Menu
+        </div>
+        <ul class="card-item-list">
+          <li><strong>11:00 AM:</strong> Welcome drinks & snacks</li>
+          <li><strong>2:00 PM:</strong> Lunch</li>
+          <li><strong>5:00 PM:</strong> Goodbye snacks</li>
+        </ul>
+        <div class="sketch-illustration">
+          <svg class="sketch-svg" viewBox="0 0 50 24">
+            <line x1="4" y1="20" x2="46" y2="20" stroke="#324625" stroke-width="1.5"/>
+            <path d="M10,20 C10,8 40,8 40,20" fill="none" stroke="#324625" stroke-width="1.5"/>
+            <circle cx="25" cy="6" r="2.5" fill="#324625"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Activities Card -->
+      <article class="card-item-cream">
+        <div class="badge-pill-title">
+          <span>⚽</span> Activities
+        </div>
+        <ul class="card-item-list">
+          <li>Kayaking</li>
+          <li>Football</li>
+          <li>Badminton</li>
+          <li>Fun team challenges</li>
+          <li>Creative games</li>
+        </ul>
+        <div class="sketch-illustration">
+          <svg class="sketch-svg" viewBox="0 0 50 16">
+            <path d="M4,8 Q12,0 20,8 T36,8 T46,8" fill="none" stroke="#324625" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Entry Fees Card (Transparent Dark Forest Green) -->
+      <article class="card-item-dark">
+        <span class="ticket-icon">🎟️</span>
+        <h3 class="fees-card-title">Entry Fees</h3>
+
+        <div class="fee-block">
+          <p class="fee-age-label">Adults & children 12+</p>
+          <div class="fee-price-tag">৳1,000</div>
+        </div>
+
+        <div class="fee-divider-dash">--</div>
+
+        <div class="fee-block">
+          <p class="fee-age-label">Children (4–11 years)</p>
+          <div class="fee-price-tag">৳500</div>
+        </div>
+
+        <p class="fees-disclaimer-note">Per person. Package includes food and access to available activities.</p>
+      </article>
+
+    </section>
+
+    <!-- Bottom Script Quote -->
+    <div class="bottom-script-quote">
+      <p class="script-text-quote">
+        Come enjoy a wonderful day filled with delicious food, outdoor adventures and unforgettable family moments! ♡
+      </p>
     </div>
 
-    <!-- Slider -->
-    <div class="slider" id="slider">
+    <!-- Location Card -->
+    <section class="location-card-last">
+      <h2 class="location-card-title">📍 Event Location</h2>
+      <p class="location-card-sub">Tap below to open location in Google Maps</p>
+      <a href="https://maps.app.goo.gl/5yPMVHkQ4YMTNuKE9" target="_blank" rel="noopener noreferrer" class="btn-open-maps">
+        <span>🗺️</span> Open Google Maps Location
+      </a>
+    </section>
 
-        <!-- CARD 0 – INTRODUCTION -->
-        <div class="card card-intro" id="slide-0">
-            <div class="quran-wrapper" id="quranWrapper">
-                <div class="quran-arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
-                <div class="quran-translation">"And of His signs is that He created for you from yourselves mates that you may find tranquility in them, and He placed between you affection and mercy."</div>
-                <div class="quran-surah">— Surah Ar-Rum (30:21)</div>
-            </div>
-            <div class="invitation-content" id="invitationContent">
-                <img src="Wedding/InvitaionArabicCaligraphy.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/InvitaionArabicCaligraphy.png?v=1.1.0'" alt="Arabic Calligraphy" class="arabic-caligraphy-img fade-text delay-1" fetchpriority="high" decoding="async" />
+    <!-- bKash Payment & Contact Card (Appears AFTER Location) -->
+    <section class="bkash-contact-card">
+      <div class="bkash-header-badge">
+        <span>💸</span> bKash Payment & Contact
+      </div>
+      <div class="bkash-info-row">
+        <span class="bkash-name">সাজু</span>
+        <span class="bkash-number">০১৮১১-৩৮০৩৩৩</span>
+      </div>
+      <div class="bkash-actions-row">
+        <button id="copyBkashBtn" onclick="copyBkashNumber()" class="btn-copy-num">
+          📋 Copy bKash Number
+        </button>
+      </div>
+    </section>
 
-                <div class="intro-title-script fade-text delay-2">Invitation</div>
+  </main>
 
-                <div class="intro-lead fade-text delay-3">We Cordially Invite You<br>To The Wedding Ceremony Of Our Son</div>
-
-                <div class="intro-name-groom fade-text delay-4">Mohammed Tazrian</div>
-
-                <div class="intro-with-script fade-text delay-4">With</div>
-
-                <div class="intro-name-bride fade-text delay-4">Tashfiha Faruk</div>
-
-                <div class="intro-bride-parentage fade-text delay-5"><span class="lead-font">Daughter Of</span> <strong>Mohammed Faruk & Rasheda Begum.</strong></div>
-
-                <div class="intro-message fade-text delay-5">WE HUMBLY REQUEST YOUR GRACIOUS BLESSINGS FOR THE NEWLYWEDS AS THEY BEGIN THEIR LIFE TOGETHER.</div>
-
-                <div class="intro-regards-container fade-text delay-6">
-                    <div class="regards-label">Regards</div>
-                    <div class="regards-names">Mohammed Musa & Nasrin Sultana</div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Countdown between the intro card and the first event card -->
-        <div id="timer-container" class="timer-reveal">
-            <div class="timer-label">Countdown</div>
-            <div id="timer-display">Calculating...</div>
-        </div>
-
-        <!-- CARD 1 – GAYE HOLUD -->
-        <div class="card card-henna" id="slide-1">
-            <div class="henna-content">
-                <div class="henna-join fade-text anim-right delay-1">Join us for a colorful</div>
-                <div class="henna-title fade-text anim-up delay-2">Holud</div>
-
-                <div class="henna-details fade-text anim-left delay-3">
-                    <div><strong>Venue:</strong> Bagan Bari (Isahoque Haji)</div>
-                    <div class="henna-venue-address">Haji Neyamot Ali Road, Hatazari.</div>
-                    <div><strong>Date:</strong> Friday, 4<sup>th</sup> September, 2026.</div>
-                    <div><strong>Time:</strong> 7 P.M.<br><br></div>
-                </div>
-
-                <div class="henna-dress-code fade-text anim-right delay-4">
-                    <div class="girls-code">
-                        <div class="code-label underline">Dress code: Girls </div>
-                        <em>Lehenga/Saree</em>
-
-                        <div class="color-names-para">Golden Yellow/ Rasberry/&nbsp;Rose pink</div>
-                        <div class="color-palate">
-                            &nbsp;<span class="circle" style="background: #FFD700;"></span>
-                            <span class="circle" style="background: #D21F5A;"></span>
-                            <span class="circle" style="background: #E77394;"></span>
-                        </div>
-                    </div>
-
-                    <div class="boys-code">
-                        <div class="code-label underline"><br>Dress Code: Boys</div>
-                        <div class><em>Panjabi</em></div>
-                        <div class="color-names-para">&nbsp;Yellow<br>&nbsp;<span class="circle" style="background: #FFD700;"></span></div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Holud venue: small interactive map + open-in-maps link -->
-        <div class="holud-map-box" id="holudMap">
-            <div class="holud-map-title">Venue Location</div>
-            <div class="holud-map-frame">
-                <iframe
-                    src="https://www.google.com/maps?q=22.4223299,91.856895&z=15&output=embed"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen
-                    title="Bagan Bari location map"></iframe>
-            </div>
-            <a class="holud-map-link" href="https://maps.app.goo.gl/J93TdScdxwhxtAHRA" target="_blank" rel="noopener">View on Google Maps</a>
-        </div>
-
-        <!-- Engagement ring divider above the Akt card — marks the start of a new page -->
-        <div class="engagement-divider">
-            <span class="divider-line"></span>
-            <img src="Wedding/Engagement_ring_Animation.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/Engagement_ring_Animation.png?v=1.1.0'" alt="Engagement Ring" class="engagement-ring" loading="lazy" decoding="async" />
-            <span class="divider-line"></span>
-        </div>
-
-        <!-- CARD 2 – AKHD CEREMONY -->
-        <div class="card card-akt" id="slide-2">
-            <div class="akt-content">
-                <img src="Wedding/AktArabicCaligraphy.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/AktArabicCaligraphy.png?v=1.1.0'" alt="Arabic Calligraphy" class="arabic-caligraphy-img fade-text anim-zoom anim-blur delay-1" loading="lazy" decoding="async" />
-                <div class="akt-title-main fade-text anim-up delay-2">Akhd Ceremony</div>
-                <div class="akt-message fade-text anim-left delay-3">By The Grace Of Allah, We Humbly Seek Your Good Wishes For The Newlyweds, And Would Be Deeply Honored To Have You Share This Blessed Occasion.</div>
-
-                <div class="akt-details-group fade-text anim-up delay-4">
-                    <div class="akt-info-row">
-                        <div class="akt-label">Venue</div>
-                        <div class="akt-value">Railway Masjid, CRB.</div>
-                    </div>
-                    <div class="akt-info-row">
-                        <div class="akt-label">Date</div>
-                        <div class="akt-value">Saturday, 5<sup>th</sup> September, 2026.</div>
-                    </div>
-                    <div class="akt-info-row">
-                        <div class="akt-label">Time</div>
-                        <div class="akt-value">Baad Asr Namaz.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Wedding animation divider between Akt and Wedding cards -->
-        <div class="engagement-divider">
-            <span class="divider-line"></span>
-            <img src="Wedding/wedding_Animation.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/wedding_Animation.png?v=1.1.0'" alt="Wedding Animation" class="divider-animation-img" loading="lazy" decoding="async" />
-            <span class="divider-line"></span>
-        </div>
-
-        <!-- CARD 3 – THE WEDDING -->
-        <div class="card card-wedding" id="slide-3">
-            <div class="wedding-content">
-
-                <img src="Wedding/WeddingArabicCaligraphy.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/WeddingArabicCaligraphy.png?v=1.1.0'" alt="Arabic Calligraphy" class="arabic-caligraphy-img fade-text anim-zoom anim-blur delay-1" loading="lazy" decoding="async" />
-                <div class="wedding-invite-text fade-text anim-right delay-2">We Joyfully invite You To the </div>
-                <div class="wedding-title-main fade-text anim-up delay-3">Wedding Ceremony</div>
-
-                <div class="wedding-date-row fade-text anim-left delay-4">
-                    On Thrusday, <span class="script-text">10<sup>th</sup> September, 2026</span>
-                </div>
-
-                <div class="wedding-venue-row fade-text anim-right delay-5">
-                    <span class="script-text">King Of Chittagong,</span> </br>Panchlaish, Chattogram.
-                </div>
-
-                <div class="wedding-time-row fade-text anim-up delay-6">
-                    <span class="bar">|</span> Time : 8:00 P.M. <span class="bar">|</span>
-                </div>
-                <div class="wedding-honor-text fade-text anim-left delay-6">
-                    Your presence will make our day truly complete.
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Walima animation divider between Wedding and Walima cards -->
-        <div class="engagement-divider">
-            <span class="divider-line"></span>
-            <img src="Wedding/WalimaCarAnimation.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/WalimaCarAnimation.png?v=1.1.0'" alt="Walima Animation" class="divider-animation-img" loading="lazy" decoding="async" />
-            <span class="divider-line"></span>
-        </div>
-
-        <!-- CARD 4 – WALIMA -->
-        <div class="card card-walima" id="slide-4">
-            <div class="walima-content">
-                <img src="Wedding/WalimaArabicCaligraphy.webp?v=1.1.0" onerror="this.onerror=null;this.src='Wedding/WalimaArabicCaligraphy.png?v=1.1.0'" alt="Arabic Calligraphy" class="arabic-caligraphy-img fade-text anim-zoom anim-blur delay-1" loading="lazy" decoding="async" />
-                <div class="walima-title-main fade-text anim-up delay-2">Walima Ceremony</div>
-                <div class="walima-message fade-text anim-left delay-3">With Joyful Hearts, We Request The Honor Of<br>Your Presence And Blessing On The Auspicious<br>Occasion Of The Walima Ceremony.</div>
-
-                <div class="walima-venue-label fade-text anim-right delay-4"></br>Venue</div>
-                <div class="walima-venue-name fade-text anim-left delay-4">King Of Chittagong,</div>
-                <div class="walima-venue-address fade-text anim-right delay-4">Panchlaish, Chattogram.</div>
-
-                <div class="walima-details-group fade-text anim-up delay-5">
-                    <div class="walima-info-row">
-                        <div class="walima-venue-label">Date</div>
-                        <span class="walima-gold-value">Saturday, 12<sup>th</sup> September</br></span>
-                        <div class="walima-venue-label">2026.</div>
-                    </div>
-                    <div class="walima-info-row">
-                        <div class="walima-venue-label"></br>Time</div>
-                        <span class="walima-gold-label">8:00 P.M.</span>
-                    </div>
-                </div>
-                <div class="blessings-text fade-text anim-up delay-6">Blessings Only</div>
-            </div>
-        </div>
-
-        <!-- Celebration text just below the Walima card (no reveal animation — appears directly) -->
-        <div class="walima-celebration">let the celebration begin!</div>
-    </div>
-
-    <!-- Scroll hint pinned to the bottom of the first screen -->
-    <div class="scroll-hint" id="scrollHint">
-        <span class="scroll-hint-text">Scroll to explore</span>
-        <span class="scroll-hint-arrow">↓</span>
-    </div>
-
-    <!-- Background music: the preloader downloads & buffers the whole track
-         before the invitation is revealed, then it starts when the surah ends.
-         src is assigned by the script, so it is never downloaded twice. -->
-    <audio id="bg-music" loop preload="none"></audio>
-
-    <!-- Music toggle button pinned to the bottom-right corner -->
-    <button id="music-toggle" class="music-toggle" aria-label="Toggle background music">
-        <span class="music-note">♫</span>
-    </button>
-</div>
-
-<script>
-    /**
-     * CONFIGURATION
-     */
-    const version = "1.4.0"; // Increment this to force cache clear
-
-    // ══════════════════════════════════════════════════════════
-    // SECRET LINK SETUP
-    // ══════════════════════════════════════════════════════════
-    // The plain link (https://sadafmdmahbub.github.io/) hides the Holud card.
-    // The secret link (https://sadafmdmahbub.github.io/?yellow+yes)
-    // shows the Holud card for the few invited guests. The "+" is how a
-    // space appears in a link, so it reads as "yellow yes" — looks like an
-    // innocent answer rather than a special link.
-    const SECRET_WORD = "yellow yes"; // appears in the link as: ?yellow+yes
-    // Normalize the query so the secret still works even if a chat app
-    // re-encodes the link when sharing ("%20" or "%2B" instead of "+").
-    let normalizedSearch = window.location.search;
-    try {
-        normalizedSearch = decodeURIComponent(normalizedSearch);
-    } catch (e) { /* malformed encoding — keep the raw string */ }
-    normalizedSearch = normalizedSearch.replace(/\+/g, " ");
-    const showHolud = normalizedSearch === "?" + SECRET_WORD;
-
-    // ---- WebP support ----
-    // When supported, the site loads ~85% smaller WebP images (with PNG
-    // fallbacks for the rare older browser). The class also switches the
-    // CSS card backgrounds over to their WebP versions.
-    const supportsWebp = (() => {
-        try {
-            return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
-        } catch (e) {
-            return false;
-        }
-    })();
-    if (supportsWebp) document.documentElement.classList.add('webp');
-    const imgUrl = (base) => `Wedding/${base}.${supportsWebp ? 'webp' : 'png'}?v=${version}`;
-
-    const config = {
-        weddingEvents: showHolud ? [
-            { name: "Holud", month: 8, day: 4 },
-            { name: "Akt", month: 8, day: 5 },
-            { name: "Wedding", month: 8, day: 10 },
-            { name: "Walima", month: 8, day: 12 }
-        ] : [
-            { name: "Akt", month: 8, day: 5 },
-            { name: "Wedding", month: 8, day: 10 },
-            { name: "Walima", month: 8, day: 12 }
-        ],
-        celebrationDuration: 3 * 60 * 60 * 1000,
-        // The background music is preloaded together with the images, so it is
-        // fully buffered before the invitation (and its music) ever appears.
-        audioUrl: `Wedding/BGMusicChaadBaliyan.mp3?v=${version}`,
-        imageUrls: [
-            imgUrl('envelopLeft'),
-            imgUrl('EnvelopRight'),
-            imgUrl('(BG)IntroductionCard'),
-            ...(showHolud ? [imgUrl('(BG)henna')] : []),
-            imgUrl('(BG)TheAkt'),
-            imgUrl('(BG)TheWedding'),
-            imgUrl('(BG)Walima')
-        ],
-        quranTiming: {
-            // Wait for the intro card's slow arrival (1.15s delay + 1.5s
-            // animation) before revealing the Quran verse on top of it.
-            delayBeforeShow: 2400,
-            showDuration: 3000, // The first Arabic verse now stays for 3 seconds
-            delayBeforeHide: 400
-        }
-    };
-
-    // ---- DOM references ----
-    const app = document.getElementById('app');
-    const slider = document.getElementById('slider');
-    const loadingOverlay = document.getElementById('loading-overlay');
-    const quranWrapper = document.getElementById('quranWrapper');
-    const invitationContent = document.getElementById('invitationContent');
-    const envelope = document.getElementById('envelope');
-    const bgMusic = document.getElementById('bg-music');
-    const musicToggle = document.getElementById('music-toggle');
-
-    // ---- Remove the Holud card if the secret link is not used ----
-    if (!showHolud) {
-        const holudCard = document.getElementById('slide-1');
-        if (holudCard) holudCard.remove();
-        // The Holud venue map belongs to the Holud card — hide it too
-        const holudMap = document.getElementById('holudMap');
-        if (holudMap) holudMap.remove();
-        // Renumber the remaining slides (slide-2 → slide-1, etc.)
-        document.querySelectorAll('.card[id^="slide-"]').forEach((el, i) => {
-            el.id = `slide-${i}`;
-        });
+  <script>
+    function copyBkashNumber() {
+      const numberToCopy = "01811380333";
+      navigator.clipboard.writeText(numberToCopy).then(function() {
+        const btn = document.getElementById("copyBkashBtn");
+        btn.innerHTML = "✓ Number Copied!";
+        setTimeout(function() {
+          btn.innerHTML = "📋 Copy bKash Number";
+        }, 2000);
+      }).catch(function(err) {
+        alert("bKash Number: 01811380333");
+      });
     }
-
-    // ---- State variables ----
-    let quranAlreadyShown = false;
-    let envelopeOpened = false;
-    let quranTimer; // Timer for Quran auto-hide
-
-    /**
-     * Hides the Quran section and shows the invitation content
-     */
-    function hideQuranAndShowInvite() {
-        if (quranAlreadyShown) return;
-
-        // Stop any pending auto-hide timer
-        clearTimeout(quranTimer);
-
-        // Remove skip listeners
-        document.removeEventListener('mousedown', handleQuranSkip);
-        document.removeEventListener('touchstart', handleQuranSkip);
-
-        // Start hide transition
-        quranWrapper.classList.remove('visible');
-
-        // Wait for transition, then swap visibility
-        setTimeout(() => {
-            quranWrapper.classList.add('hidden-forever');
-            quranAlreadyShown = true;
-            invitationContent.classList.add('visible');
-            startMusic(); // Surah is over — the invitation (and its music) begins
-        }, config.quranTiming.delayBeforeHide);
-    }
-
-    /**
-     * Skip handler for user interaction during Quran display
-     */
-    function handleQuranSkip() {
-        hideQuranAndShowInvite();
-    }
-
-    /**
-     * Countdown strip: shows the time until the next upcoming ceremony.
-     * It sits in the scroll flow between the intro card and the first event.
-     */
-    function updateCountdown() {
-        const now = new Date();
-        const currentYear = now.getFullYear();
-        const events = config.weddingEvents.map(e => {
-            const start = new Date(currentYear, e.month, e.day, 20, 0, 0);
-            return {
-                name: e.name,
-                startTime: start,
-                endTime: new Date(start.getTime() + config.celebrationDuration)
-            };
-        });
-
-        const unfinished = events.filter(e => now < e.endTime);
-        const timeLabel = document.getElementById('timer-display');
-
-        if (unfinished.length === 0) {
-            timeLabel.innerText = "Thanks for celebrating with us";
-            return;
-        }
-
-        const targetEvent = unfinished[0]; // The next ceremony in the list
-        const diff = targetEvent.startTime - now;
-        if (diff > 0) {
-            const d = Math.floor(diff / 86400000);
-            const h = Math.floor((diff % 86400000) / 3600000);
-            const m = Math.floor((diff % 3600000) / 60000);
-            if (d > 0) timeLabel.innerText = d + (d === 1 ? " Day" : " Days") + " to go for " + targetEvent.name;
-            else if (h >= 1) timeLabel.innerText = h + (h === 1 ? " Hour" : " Hours") + " to go for " + targetEvent.name;
-            else timeLabel.innerText = m + (m === 1 ? " Min" : " Mins") + " to go for " + targetEvent.name;
-        } else {
-            timeLabel.innerText = "Happening Now!";
-        }
-    }
-
-    /**
-     * Plays the Quran intro on the first card once the envelope opens.
-     */
-    function startIntroSequence() {
-        if (quranAlreadyShown) {
-            invitationContent.classList.add('visible');
-            startMusic(); // Skip-path guard: music still starts with the invitation
-            return;
-        }
-
-        // Initial delay before showing Quran
-        setTimeout(() => {
-            quranWrapper.classList.add('visible');
-
-            // Set auto-hide timer (5 seconds)
-            quranTimer = setTimeout(hideQuranAndShowInvite, config.quranTiming.showDuration);
-
-            // Add one-time listeners for click/touch skip
-            document.addEventListener('mousedown', handleQuranSkip, { once: true });
-            document.addEventListener('touchstart', handleQuranSkip, { once: true });
-        }, config.quranTiming.delayBeforeShow);
-    }
-
-    function openEnvelope() {
-        if (envelopeOpened) return;
-        envelopeOpened = true;
-        envelope.classList.add('open');
-        slider.classList.add('opened'); // Reveals the cards & triggers the first card's graceful arrival
-        window.scrollTo(0, 0); // Start the card stack at the top
-        updateCountdown();
-        startIntroSequence();
-        // Show the scroll hint once the intro card has finished arriving
-        setTimeout(() => {
-            const hint = document.getElementById('scrollHint');
-            if (hint) hint.classList.add('show');
-        }, 2900);
-    }
-
-    // ---- Background music ----
-    // Starts at 23% volume the moment the surah ends and the invitation
-    // content appears, loops for the whole visit, pauses whenever the
-    // guest leaves the tab/page, and can be muted via the bottom-right
-    // button. The volume is relative to the guest's device volume, so it
-    // always plays at 23% of whatever the device is set to.
-    bgMusic.volume = 0.23; // 23% volume
-    bgMusic.loop = true; // Keep replaying the track after it ends
-
-    let musicStarted = false;
-    let musicMuted = false;
-
-    /**
-     * Tries to play the track, and if the browser blocks autoplay outside
-     * a user gesture (e.g. iOS Safari), retries on the guest's next tap.
-     */
-    function tryPlayMusic() {
-        bgMusic.play().catch(() => {
-            const retry = () => {
-                document.removeEventListener('pointerdown', retry);
-                document.removeEventListener('touchstart', retry);
-                tryPlayMusic();
-            };
-            document.addEventListener('pointerdown', retry);
-            document.addEventListener('touchstart', retry);
-        });
-    }
-
-    /**
-     * Syncs the audio element with the current music state without
-     * restarting the track.
-     */
-    function applyMusicState() {
-        if (musicMuted) {
-            bgMusic.pause();
-            musicToggle.classList.remove('playing');
-            musicToggle.classList.add('muted');
-        } else if (musicStarted) {
-            tryPlayMusic();
-            musicToggle.classList.add('playing');
-            musicToggle.classList.remove('muted');
-        }
-    }
-
-    /**
-     * Starts the background music. Called exactly once, right when the
-     * Arabic surah ends and the invitation content becomes visible.
-     */
-    function startMusic() {
-        if (musicStarted) return;
-        musicStarted = true;
-
-        // Only start the track once it is actually buffered, so slow
-        // connections never cause a stutter or a silent start. (After the
-        // preloader this is normally instant.)
-        if (bgMusic.readyState >= 3) { // HAVE_FUTURE_DATA — enough is buffered
-            applyMusicState();
-        } else {
-            const onReady = () => {
-                bgMusic.removeEventListener('canplaythrough', onReady);
-                applyMusicState();
-            };
-            bgMusic.addEventListener('canplaythrough', onReady);
-            // Safety net: try anyway if the track never reports ready.
-            setTimeout(onReady, 4000);
-        }
-    }
-
-    // Mute / unmute from the bottom-right button
-    musicToggle.addEventListener('click', () => {
-        musicMuted = !musicMuted;
-        musicToggle.setAttribute('aria-pressed', String(musicMuted));
-        applyMusicState();
-    });
-
-    // Pause when the guest isn't watching the page; resume on return
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            bgMusic.pause();
-        } else {
-            applyMusicState();
-        }
-    });
-
-    // ---- Scroll-based cards (no swiping) ----
-    // Each card's text fades in once the card scrolls into view.
-    const slides = Array.from(document.querySelectorAll('.card'));
-
-    function updateVisibleSlide() {
-        const viewportBottom = window.innerHeight;
-        slides.forEach((slide) => {
-            if (slide.getBoundingClientRect().top < viewportBottom) {
-                slide.classList.add('active');
-            }
-        });
-    }
-
-    window.addEventListener('scroll', updateVisibleSlide, { passive: true });
-    // Dismiss the scroll hint once the guest has scrolled halfway through the page
-    window.addEventListener('scroll', () => {
-        const hint = document.getElementById('scrollHint');
-        if (!hint || !hint.classList.contains('show')) return;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        if (maxScroll > 0 && window.scrollY >= maxScroll * 0.5) {
-            hint.classList.remove('show');
-        }
-    }, { passive: true });
-
-    // ---- Scroll reveal: every text & photo glides in as it enters the viewport ----
-    // Each element is revealed individually (with its own tiny stagger), so a
-    // card fills in as a wave while the guest scrolls. Elements re-animate
-    // every time they enter the viewport (including scrolling back up), which
-    // keeps the page feeling alive. Nested .fade-text elements (e.g. labels
-    // inside an animated group) are skipped so they don't double-animate.
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            entry.target.classList.toggle('revealed', entry.isIntersecting);
-        });
-    }, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' });
-
-    document.querySelectorAll('.card:not(.card-intro) .fade-text:not(.fade-text .fade-text), .engagement-divider, .holud-map-box, .timer-reveal')
-        .forEach((el) => revealObserver.observe(el));
-
-    // ---- Preloader ----
-    // Downloads every card image AND the full background-music track before
-    // revealing the invitation, so nothing pops in late or stutters on slow
-    // connections.
-    function preloadImage(url) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.onload = img.onerror = resolve;
-            img.src = url;
-        });
-    }
-
-    // Downloads the whole music track into memory and points the <audio>
-    // element at it. fetch() works even on iOS Safari, where the <audio>
-    // preload attribute is ignored and the file would otherwise still be
-    // downloading when the music is supposed to start.
-    function preloadAudio(url) {
-        return new Promise((resolve) => {
-            fetch(url)
-                .then((res) => res.blob())
-                .then((blob) => {
-                    bgMusic.src = URL.createObjectURL(blob);
-                    bgMusic.load();
-                    const ready = () => {
-                        bgMusic.removeEventListener('canplaythrough', ready);
-                        resolve();
-                    };
-                    if (bgMusic.readyState >= 3) resolve();
-                    else {
-                        bgMusic.addEventListener('canplaythrough', ready);
-                        setTimeout(ready, 5000); // Never stall the loader
-                    }
-                })
-                .catch(() => {
-                    // fetch failed (e.g. the page was opened from disk) — fall
-                    // back to letting the <audio> element load the file normally.
-                    bgMusic.src = url;
-                    bgMusic.load();
-                    resolve();
-                });
-        });
-    }
-
-    function preloadAssets(urls) {
-        const progressBar = document.getElementById('progress-bar');
-        const percentLabel = document.getElementById('progress-percent');
-        let loaded = 0;
-        const total = urls.length + 1; // +1 for the background music
-        const tick = () => {
-            loaded++;
-            const pct = Math.min(100, Math.round((loaded / total) * 100));
-            progressBar.style.width = pct + '%';
-            percentLabel.textContent = pct + '%';
-        };
-        return Promise.all([
-            ...urls.map((url) => preloadImage(url).then(tick)),
-            preloadAudio(config.audioUrl).then(tick)
-        ]).catch(() => {});
-    }
-
-    async function init() {
-        // Race the preloader against a safety timeout so the loading screen
-        // can never hang on a very slow connection.
-        await Promise.race([
-            preloadAssets(config.imageUrls),
-            new Promise((resolve) => setTimeout(resolve, 15000))
-        ]);
-        loadingOverlay.classList.add('hidden');
-        app.classList.add('ready');
-        updateCountdown();
-        setInterval(updateCountdown, 60000);
-
-        // Open the envelope on a tap anywhere on the screen. Registered only
-        // after the loader fades away, and auto-removed after the first tap
-        // (once: true), so later taps land on the invitation cards instead.
-        document.addEventListener('click', () => openEnvelope(), { once: true });
-    }
-    init();
-</script>
+  </script>
 </body>
 </html>

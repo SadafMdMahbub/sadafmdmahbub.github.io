@@ -1,1208 +1,481 @@
-/* ============================================================
-   GLOBAL THEME VARIABLES
-   ============================================================ */
+/* Compact Mobile Styling matching Cousin's Invitation Card */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
 :root {
-    --card-bg: #FFFFF0;      /* Main background color for cards */
-    --text-main: #4e342e;    /* Primary dark brown text */
-    --text-sub: #5d4037;     /* Secondary lighter brown text */
-    --fade-dur: 0.5s;        /* Text fade-in animation duration */
-    --env-speed: 1.2s;       /* Envelope opening animation speed */
-    --hint-color: #b22222;   /* Color for "Tap to Open" hint */
-    --gold: #c9a84c;         /* Gold accent color */
-    --quran-gold: #b8860b;   /* Gold color specifically for Arabic text */
+  --green-main: #324625;
+  --green-dark: #24351a;
+  --cream-card: rgba(246, 241, 227, 0.65); /* Translucent cream matching all cards */
+  --cream-brush: rgba(237, 227, 204, 0.75);
+  --text-dark: #1b2816;
+  --text-white: #ffffff;
+  --font-serif: 'Playfair Display', serif;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* ============================================================
-   RESET & BASE STYLES
-   ============================================================ */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html, body {
-    width: 100%;
-    height: auto;
-    overflow: visible; /* The page scrolls through the stacked cards on every device */
-    font-family: 'Georgia', serif;
-    background: var(--card-bg);
-}
-
-/* ============================================================
-   LOADING OVERLAY (PRELOADER)
-   ============================================================ */
-#loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--card-bg);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-}
-
-#loading-overlay.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.loader-ring {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    border: 5px solid #f0e6d3;
-    border-top-color: var(--gold);
-    animation: spin 0.9s linear infinite;
-    margin-bottom: 25px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.loader-text {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.6rem;
-    color: var(--text-main);
-    letter-spacing: 2px;
-}
-
-.loader-progress {
-    margin-top: 15px;
-    width: 180px;
-    height: 4px;
-    background: #e8ddd0;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.loader-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--gold);
-    border-radius: 4px;
-    transition: width 0.3s ease;
-}
-
-.loader-percent {
-    font-family: 'Georgia', serif;
-    font-size: 0.85rem;
-    color: var(--text-sub);
-    margin-top: 10px;
-    opacity: 0.7;
-}
-
-/* ============================================================
-   MAIN APP & ENVELOPE (INITIAL VIEW)
-   ============================================================ */
-#app {
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 100vh;
-    display: block;
-    background: var(--card-bg);
-    opacity: 0;
-    transition: opacity 0.6s ease;
-}
-
-#app.ready {
-    opacity: 1;
-}
-
-.envelope-container {
-    position: fixed;
-    top: 50%;
-    left: calc(50% + 16px); /* Shifted slightly to the right */
-    transform: translate(-50%, -50%);
-    width: 90vw;
-    max-width: 450px;
-    height: 60vh;
-    z-index: 100;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: opacity 1s ease 1.5s;
-}
-
-.tap-hint {
-    position: absolute;
-    top: -60px;
-    font-family: 'Dancing Script', cursive;
-    font-size: 2rem;
-    color: var(--hint-color);
-    animation: bounce 2s infinite;
-    pointer-events: none;
-    white-space: nowrap;
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-15px); }
-    60% { transform: translateY(-8px); }
-}
-
-.envelope-base {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-}
-
-.envelope-half {
-    position: absolute;
-    top: 0;
-    width: 61%;
-    height: 100%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    transition: transform var(--env-speed) cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 2;
-}
-
-.left-half {
-    left: 0;
-    background-image: url('../Wedding/envelopLeft.png');
-    background-position: right;
-}
-
-.right-half {
-    right: 0;
-    background-image: url('../Wedding/EnvelopRight.png');
-    background-position: left;
-}
-
-.envelope-container.open .left-half { transform: translateX(-150%); }
-.envelope-container.open .right-half { transform: translateX(150%); }
-.envelope-container.open { pointer-events: none; opacity: 0; }
-
-/* Hide the "Tap to Open" hint right away (a bit earlier than the
-   envelope's own fade, which waits for the halves to slide open) */
-.envelope-container.open .tap-hint {
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-/* ============================================================
-   COUNTDOWN STRIP & SLIDER (EVENT VIEW)
-   ============================================================ */
-/* The countdown lives in the scroll flow, between the intro card
-   and the first event card. */
-#timer-container {
-    width: 100%;
-    text-align: center;
-    padding: 30px 16px;
-    background: var(--card-bg);
-    border-top: 1px solid rgba(201, 168, 76, 0.3);
-    border-bottom: 1px solid rgba(201, 168, 76, 0.3);
-    border-radius: 20px; /* Matches the rounded cards */
-}
-
-.timer-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.68rem;
-    color: #8d6e63;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-}
-
-#timer-display {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.35rem;
-    color: var(--text-main);
-    white-space: nowrap; /* Keep the countdown on a single line */
-}
-
-/* Cards stack top-to-bottom and the page scrolls. The column is
-   full width on phones and a fixed-width, centered column on PC. */
-.slider {
-    position: relative;
-    width: 100%;
-    max-width: 428px;
-    margin: 0 auto;
-    padding-left: 2px;
-    padding-right: 2px;
-    display: none;
-    touch-action: auto;
-}
-
-/* Once opened: the cards stack as a column with even breathing room
-   between them — the same kind of empty gap as around the countdown
-   strip — so every card sits comfortably apart. */
-.slider.opened {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    padding-bottom: 48px;
-}
-/* ============================================================
-   CARD BASE STYLES
-   ============================================================ */
-/* Full-bleed 9:16 cards stacked in the page flow — width-driven, so
-   the card looks identical on every device. The page scrolls through
-   them; a card scrolls as one piece (no inner scroll). */
-.card {
-    position: relative;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 9 / 16;
-    background-color: var(--card-bg);
-    background-size: 100% 100%;
-    background-position: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px 20px;
-    opacity: 1;
-    pointer-events: auto;
-    overflow: hidden;
-    border-radius: 22px; /* Softly rounded postcard corners */
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); /* Subtle shadow under each card */
-}
-
-/* The first (Arabic calligraphy) card glides in gracefully just after
-   the envelope opens: 1.15s delay (the envelope halves take 1.2s to
-   slide apart) then a slow fade + gentle rise. 'both' fill keeps the
-   card hidden during the delay so it appears only when the envelope is
-   done opening. */
-@keyframes cardArrive {
-    from { opacity: 0; transform: translateY(55px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.slider.opened .card-intro {
-    animation: cardArrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both,
-               introNudge 2.2s ease-in-out 2.9s 2;
-}
-
-/* After arriving, the intro card nudges up first (like the page
-   starting to scroll down), then settles back — plays exactly twice */
-@keyframes introNudge {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-/* Scroll hint pill pinned to the bottom of the first screen */
-.scroll-hint {
-    position: fixed;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 40px;
-    background: rgba(255, 255, 240, 0.9);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    z-index: 90;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-}
-
-.scroll-hint.show {
-    opacity: 1;
-}
-
-.scroll-hint-arrow {
-    font-size: 0.9rem;
-    color: var(--gold);
-    animation: hintBob 1.3s ease-in-out infinite;
-}
-
-.scroll-hint-text {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: #730507;
-    white-space: nowrap; /* Keeps the hint on a single line */
-}
-
-@keyframes hintBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(5px); }
-}
-
-/* ============================================================
-   MUSIC TOGGLE BUTTON (bottom-right corner)
-   ============================================================ */
-/* A compact circular button pinned to the bottom-right. The note
-   glyph stays small so it never dominates the screen. */
-.music-toggle {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 110; /* Above the envelope (100) so it stays tappable */
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(201, 168, 76, 0.55);
-    background: rgba(255, 255, 240, 0.92);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
-}
-
-.music-note {
-    font-size: 1.2rem;
-    color: var(--text-main);
-    line-height: 1;
-    transition: color 0.25s ease;
-}
-
-.music-toggle:hover {
-    transform: scale(1.08);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-}
-
-.music-toggle:active {
-    transform: scale(0.94);
-}
-
-/* Playing: gold note with a gentle pulse */
-.music-toggle.playing .music-note {
-    color: var(--gold);
-    animation: musicPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes musicPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50%      { transform: scale(1.3); opacity: 0.7; }
-}
-
-/* Muted: dimmed with a red strike-through */
-.music-toggle.muted {
-    opacity: 0.7;
-}
-
-.music-toggle.muted .music-note {
-    position: relative;
-    color: var(--text-sub);
-    animation: none;
-}
-
-.music-toggle.muted .music-note::after {
-    content: '';
-    position: absolute;
-    left: -5px;
-    right: -5px;
-    top: 50%;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--hint-color);
-    transform: rotate(-45deg);
-}
-
-/* Scroll-reveal base: every text/photo starts hidden and animates in
-   as the guest scrolls. Direction & distance come from --reveal-*
-   custom properties, so each element can glide in from its own side. */
-.fade-text {
-    --reveal-x: 0px;
-    --reveal-y: 22px;
-    --reveal-scale: 1;
-    opacity: 0;
-    transform: translate(var(--reveal-x), var(--reveal-y)) scale(var(--reveal-scale));
-    transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
-    will-change: opacity, transform;
-}
-
-/* Directional entrances — applied per element for a choreographed feel */
-.anim-up    { --reveal-y: 40px; }
-.anim-left  { --reveal-x: -50px; --reveal-y: 0px; }
-.anim-right { --reveal-x: 50px;  --reveal-y: 0px; }
-.anim-zoom  { --reveal-x: 0px; --reveal-y: 0px; --reveal-scale: 0.55; }
-.anim-blur  { --reveal-x: 0px; --reveal-y: 0px; filter: blur(10px); }
-
-/* Revealed — IntersectionObserver toggles this as elements enter/leave view */
-.fade-text.revealed,
-.engagement-divider.revealed,
-.holud-map-box.revealed,
-.timer-reveal.revealed {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-}
-
-/* Dividers, the venue map and the countdown strip also animate in */
-.engagement-divider {
-    opacity: 0;
-    transform: scale(0.72);
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.holud-map-box {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.timer-reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* For Intro Card: Only show text after Quran sequence is complete */
-.invitation-content.visible .fade-text {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Delay classes — big cascade for the intro card, wave stagger for the
-   scroll-revealed cards */
-.delay-1 { transition-delay: 0.1s; }
-.delay-2 { transition-delay: 0.6s; }
-.delay-3 { transition-delay: 1s; }
-.delay-4 { transition-delay: 1.1s; }
-.delay-5 { transition-delay: 1.2s; }
-.delay-6 { transition-delay: 1.3s; }
-
-/* Scroll cards: a quick wave cascade as each element enters the viewport */
-.card:not(.card-intro) .delay-1 { transition-delay: 0.05s; }
-.card:not(.card-intro) .delay-2 { transition-delay: 0.12s; }
-.card:not(.card-intro) .delay-3 { transition-delay: 0.19s; }
-.card:not(.card-intro) .delay-4 { transition-delay: 0.26s; }
-.card:not(.card-intro) .delay-5 { transition-delay: 0.33s; }
-.card:not(.card-intro) .delay-6 { transition-delay: 0.4s; }
-
-/* ============================================================
-   [CUSTOMISE] CARD 0: INTRODUCTION
-   ============================================================ */
-.card-intro {
-    background-image: url('../Wedding/(BG)IntroductionCard.png');
-    justify-content: flex-start;
-    padding-top: 50px !important; /* Pushes all content (incl. Arabic calligraphy) further down */
-    margin-top: 8px; /* Moves the whole first card down a bit */
-}
-
-.intro-title-script {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2.1rem;
-    color: #41563D;
-    margin-top: 7px;
-    margin-bottom: 7px;
-    font-weight: 470;
-}
-
-.intro-lead {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.63rem;
-    line-height: 1.2;
-    color: #000;
-    margin-top: 4px;
-    margin-bottom: 8px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-/* Used only on the words "Daughter Of" so they match the
-   "...Our Son" lead line font */
-.lead-font {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.63rem;
-    line-height: 1.3;
-    color: #000;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-.intro-name-groom, .intro-name-bride {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2rem;
-    color: #000;
-    margin: 0;
-    line-height: 1.4;
-    font-weight: 500;
-}
-
-.intro-with-script {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.1rem;
-    color: #000;
-    margin: 5px px 0;
-}
-
-.intro-bride-parentage {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.67rem;
-    font-weight: 580;
-    line-height: 1.1;
-}
-
-.intro-message {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.44rem;
-    color: #000;
-    line-height: 1.4;
-    max-width: 82%;
-    margin: 18px auto 10px auto;
-    font-weight: 550;
-    letter-spacing: 0.5px;
-}
-
-.intro-regards-container {
-    text-align: center;
-    width: 100%;
-    margin-top: 18px; /* Lowered further down the card */
-    color: #000;
-}
-
-.regards-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.70rem;
-    margin-bottom: 0;
-    font-weight: 300;
-}
-
-.regards-names {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.67rem;
-    font-weight: 580;
-    line-height: 1.1;
-}
-
-
-/* ---- Quran section: Centered in middle with slide transitions ---- */
-.quran-wrapper {
-    position: absolute; /* Take out of flow to appear in middle */
-    top: 40%; /* Shifted up from 50% */
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    padding: 0 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    max-height: 0;
-    opacity: 0;
-    transition: max-height 0.8s ease, opacity 0.8s ease;
-    z-index: 100;
-}
-
-.quran-wrapper.visible {
-    max-height: 500px;
-    opacity: 1;
-}
-
-.quran-wrapper.hidden-forever {
-    display: none !important;
-}
-
-/* Arabic: Left to Right transition */
-.quran-arabic {
-    font-family: 'Amiri', serif;
-    font-size: 1.5rem;
-    line-height: 1.8;
-    color: var(--quran-gold);
-    direction: rtl;
-    margin-bottom: 10px;
-    font-weight: 300;
-    opacity: 0;
-    transform: translateX(-50px); /* Start from left */
-    transition: all 1s ease 0.4s;
-}
-
-.visible .quran-arabic {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* Translation: Right to Left transition */
-.quran-translation {
-    font-size: 0.95rem;
-    color: #5d4037;
-    font-style: italic;
-    text-align: center;
-    opacity: 0;
-    transform: translateX(50px); /* Start from right */
-    transition: all 1s ease 0.4s;
-}
-
-.visible .quran-translation {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.quran-surah {
-    font-size: 0.65rem;
-    color: #8d6e63;
-    margin-top: 8px;
-    letter-spacing: 1px;
-    opacity: 0;
-    transition: opacity 0.8s ease 1s;
-}
-
-.visible .quran-surah {
-    opacity: 1;
-}
-
-/* ============================================================
-   [CUSTOMISE] CARD 1: GAYE HOLUD (HENNA)
-   ============================================================ */
-.card-henna {
-    background-image: url('../Wedding/(BG)henna.png');
-    padding: 30px !important;
-}
-
-.henna-content {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* Changed from center to align left */
-    padding-top: 122px;
-    padding-left: 64px; /* Original position - unchanged */
-}
-
-.henna-join {
-    font-family: 'Montserrat', sans-serif;
-    font-size: .6rem;
-    color: #000;
-    margin-bottom: 10px;
-    font-weight: 500;
-    padding-left: 30px;
-}
-
-.henna-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2.4rem;
-    color: #A58620; /* Dark gold */
-    margin-bottom: 20px;
-    line-height: 1;
-    padding-left: 20px; /* Original position - unchanged */
-}
-
-.henna-details {
-    font-family: 'Montserrat', sans-serif;
-    font-size: .65rem;
-    font-weight: 400;
-    color: #000;
-    line-height: 1.4;
-    margin-bottom: 10px; /* Gap before dress code (was two <br> tags) */
-    text-align: left;
-    padding-right: 30px;
-    margin-left: -10px; /* Small shift right */
-}
-
-.henna-venue-address {
-    font-size: .58rem;
-    padding-left:38px; /* Align under the venue name, after the 'Venue:' label */
-    font-style: italic;
-}
-
-.henna-dress-code {
-    width: 100%;
-    max-width: 280px;
-    text-align: left;
-    margin-top: 0; /* Reduced from 10px */
-    margin-bottom: 0;
-    padding-right: 20px;
-    margin-left: -10px; /* Small shift right */
-}
-
-.code-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: .65rem;
-    font-weight: 560;
-    color: #000;
-}
-
-.girls-code > em,
-.boys-code em {
-    font-size: 0.7rem;
-    font-style: italic;
-    font-weight: 450;
-}
-
-.underline {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    margin-bottom: 3px;
-}
-
-.color-names-para {
-    width: 68%;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.55rem;
-    font-weight: 300;
-    font-style: italic;
-    color: #000;
-    line-height: 1.3;
-    margin: 2px 0;
-}
-
-.circle {
-    display: inline-block; /* Ensures size applies when placed inline beside text (boys "Orange") */
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,0,0,0.2);
-    flex-shrink: 0;
-    vertical-align: middle; /* Aligns circle nicely beside inline text (boys "Orange") */
-}
-
-/* ============================================================
-   HOLUD VENUE MAP BOX
-   ============================================================ */
-/* A small interactive Google Map box that sits below the Holud card.
-   It inherits the 48px breathing gap from the .slider flex column
-   and is centered within the card column. */
-.holud-map-box {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;      /* Center everything horizontally */
-    justify-content: center;
-    text-align: center;
-    background: var(--card-bg);
-    border-radius: 22px;      /* Matches the rounded cards */
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-    padding: 24px 20px 28px;
-}
-
-/* "Venue Location" title in elegant script font */
-.holud-map-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.8rem;
-    color: var(--text-main);
-    margin-bottom: 14px;
-}
-
-/* The interactive map frame — rounded, fixed ratio, centered */
-.holud-map-frame {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    margin-bottom: 18px;
-}
-
-.holud-map-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
-
-/* "View on Google Maps" — light white pill button, script font */
-.holud-map-link {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.35rem;
-    color: var(--text-main);
-    text-decoration: none;
-    background: #ffffff;
-    padding: 8px 30px;
-    border-radius: 40px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.holud-map-link:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-/* ============================================================
-   ENGAGEMENT RING DIVIDER (above the Akt card)
-   ============================================================ */
-/* A centered ring image with soft light-gold hairlines on both sides —
-   reads like a page break / start of the ceremonies. Inherits the 48px
-   breathing gap from the .slider flex column. */
-.engagement-divider {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 10px 0;
-}
-
-.engagement-ring {
-    width: 100px; /* Scaled down from the 565px source */
-    height: auto;
-    display: block;
-    flex-shrink: 0;
-}
-
-/* Light color line beside the ring */
-.divider-line {
-    flex: 1;
-    max-width: 110px;
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.45), transparent);
-}
-
-/* Wedding & Walima animations are wide landscape images, so they sit
-   slightly larger than the ring inside the same divider frame */
-.divider-animation-img {
-    width: 175px;
-    height: auto;
-    display: block;
-    flex-shrink: 0;
-}
-
-/* ============================================================
-   [CUSTOMISE] CARD 2: AKHD CEREMONY
-   ============================================================ */
-.card-akt {
-    background-image: url('../Wedding/(BG)TheAkt.png');
-    padding: 20 !important;
-}
-
-.akt-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 112px; /* Reduced to make room for the Arabic line at the top */
-    padding-bottom: 10px;
-    z-index: 5;
-}
-
-/* Henna, Akt & Wedding: calligraphy image at top */
-.arabic-caligraphy-img {
-    width: 35%;
-    max-width: 160px;
-    height: auto;
-    margin-bottom: 20px;
-}
-
-/* Wedding: slightly larger calligraphy */
-.card-wedding .arabic-caligraphy-img {
-    width: 75%;
-    max-width: 210px;
-}
-
-/* Intro: calligraphy sized to fit inside the postcard frame */
-.card-intro .arabic-caligraphy-img {
-    width: 75%;
-    max-width: 300px;
-    margin-bottom: 10px;
-}
-
-.akt-title-main {
-    font-family: 'Great Vibes', cursive !important;
-    font-size: 2.5rem !important; /* Slightly larger for the Monte Carlo font */
-    color: #000;
-    margin: 0 0 10px 0 !important;
-    text-align: center;
-}
-
-.akt-message {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.62rem !important;
-    width: 69%;
-    color: #000;
-    line-height: 1.3 !important;
-    text-align: center;
-    padding: 0 5px;
-    margin-bottom: 10px;
-    font-weight: 150;
-}
-
-.akt-details-group {
-    width: 100%;
-    max-width: 320px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 40px;
-}
-
-.akt-info-row {
-    display: flex;
-    flex-direction: column; /* Label sits above its value */
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 10px; /* Room between the three rows */
-    font-family: 'Montserrat', sans-serif;
-}
-
-/* "Venue" / "Date" / "Time" — smaller than the value below it */
-.akt-label {
-    font-size: 0.62rem;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #000;
-    margin-bottom: 3px;
-}
-
-.akt-value {
-    font-size: .75rem; /* Enlarged as requested */
-    font-weight: 578; /* Bolder as requested */
-    color: #000;
-    text-align: center;
-    line-height: 1.4;
-}
-
-/* ============================================================
-   [CUSTOMISE] CARD 3: THE WEDDING
-   ============================================================ */
-.card-wedding {
-    background-image: url('../Wedding/(BG)TheWedding.png');
-    padding: 0 !important;
-}
-
-.wedding-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start; /* Push everything to the top */
-    padding: 140px 20px 0 20px; /* Pushed further down to the center-top area */
-    z-index: 3;
-}
-
-.wedding-invite-text {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    color: #000;
-    margin-bottom: 7px;
-    font-weight: 1;
-}
-
-.wedding-title-main {
-    font-family: 'Great Vibes', cursive !important;
-    font-size: 2.3rem !important;
-    font-weight: 500;
-    color: #000;
-    margin: 0 0 3px 0 !important;
-    text-align: center;
-    font-weight: 500
-}
-
-.wedding-date-row {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.65rem;
-    color: #000;
-    margin-bottom: 5px;
-    font-weight: 500;
-}
-
-.wedding-date-row .script-text {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.2rem;
-    vertical-align: middle;
-}
-
-.wedding-venue-row {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.6rem;
-    color: #000;
-    margin-bottom: 10px;
-    font-weight: 500;
-}
-
-.wedding-venue-row .script-text {
-    font-family: 'Great Vibes', cursive;
-    font-size: 1.6rem;
-    vertical-align: middle;
-}
-
-.wedding-time-row {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    color: #000;
-    margin-bottom: 2px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-weight: 500;
-}
-
-.wedding-time-row .bar {
-    color: #a67c00;
-    font-weight: 300;
-    font-size: 1.2rem;
-}
-
-.wedding-honor-text {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7rem;
-    color: #000;
-    line-height: 1.2;
-    max-width: 100%;
-    text-align: center;
-    font-weight: 400;
-    padding: 0 5px;
-    margin-top: 10px;
-    margin-bottom: 2px;
-}
-
-/* ============================================================
-   [CUSTOMISE] CARD 4: WALIMA
-   ============================================================ */
-.card-walima {
-    background-image: url('../Wedding/(BG)Walima.png');
-    padding: 0 !important;
-}
-
-.walima-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 177px; /* Adjusted from 120px to prevent overflow */
-    z-index: 5;
-}
-
-.walima-title-main {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2.2rem !important;
-    font-weight: 630;
-    color: #3e2723;
-    margin: 0 0 5px 0 !important;
-    text-align: center;
-}
-
-.walima-message {
-    font-family: 'Montserrat', serif;
-    font-size: 0.6rem !important; /* Increased from 0.7rem */
-    color: #4e342e;
-    line-height: 1.3 !important;
-    text-align: center;
-    padding: 0 2px;
-    margin-bottom: 3px; /* Reduced from 25px to save space */
-}
-
-.walima-venue-label {
-    font-family: 'Montserrat', serif;
-    font-size: .7rem;
-    color: #3e2723; /* Same color as the Walima Ceremony title font */
-    text-align: center;
-    margin-bottom: 2px;
-}
-
-.walima-venue-name {
-    font-family: 'Montserrat', serif;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #3e2723; /* Same color as the Walima Ceremony title font */
-    text-align: center;
-    margin-bottom: 2px;
-}
-
-.walima-venue-address {
-    font-family: 'Montserrat', serif;
-    font-size: 0.6rem;
-    color: #3e2723; /* Same color as the Walima Ceremony title font */
-    text-align: center;
-    line-height: 1.2;
-    padding: 0 40px;
-    margin-bottom: 10px; /* Tighter gap before the Date row */
-}
-
-.walima-details-group {
-    width: 100%;
-    text-align: center;
-}
-
-/* Tighten the gap between each "Date"/"Time" label and its value below it */
-.walima-details-group .walima-venue-label {
-    margin-bottom: 0;
-    line-height: 1.1;
-}
-
-.walima-info-row {
-    margin-bottom: 0;
-    text-align: center;
-}
-
-.walima-gold-label {
-    font-family: 'Montserrat', serif;
-    font-size: 1rem; /* Increased from 0.7rem */
-    font-weight: 500; /* Bold like the "King Of Chittagong" venue name */
-    color: #3e2723; /* Same color as the Walima Ceremony title font */
-    text-align: center;
-}
-
-.walima-gold-value {
-    font-family: 'Montserrat', serif;
-    font-size: 1rem; /* Increased from 0.7rem */
-    font-weight: 500; /* Bold like the "King Of Chittagong" venue name */
-    color: #3e2723; /* Same color as the Walima Ceremony title font */
-    text-align: center;
-}
-
-/* ============================================================
-   BLESSINGS TEXT & RESPONSIVE SCALING
-   ============================================================ */
-.blessings-text {
-    font-family: 'Great Vibes', cursive;
-    font-size: .75rem;
-    color: var(--text-sub);
-    letter-spacing: 1px;
-    text-align: center;
-    pointer-events: none;
-    white-space: nowrap;
-    font-weight: 700;
-}
-
-/* Walima: 'Blessings Only' now sits in the flow, right under the Time row */
-.card-walima .blessings-text {
-    margin-top: 120px;
-    font-weight: 500;
-}
-
-.walima-celebration {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2rem;
-    color: #3e2723;
-    text-align: center;
-    width: 100%;
-    margin-top: -32px; /* Pulls it closer to the card, but stays outside it */
-    padding-bottom: 60px; /* Space at the very bottom of the page */
-    line-height: 1.2;
-}
-
-/* Responsive scaling for small phones */
-@media (max-width: 480px) {
-    .tap-hint { font-size: 1.6rem; top: -45px; }
-    .quran-arabic { font-size: 1.2rem; }
-}
-
-@media (max-width: 380px) {
-    .quran-arabic { font-size: 1rem; }
-}
-
-/* ============================================================
-   WEBP BACKGROUNDS (faster loading)
-   ============================================================ */
-/* The script adds the "webp" class to <html> when the browser can decode
-   WebP, so it loads the ~85% smaller WebP backgrounds. Older browsers
-   ignore these rules and keep the PNG versions above. */
-html.webp .card-intro   { background-image: url('../Wedding/(BG)IntroductionCard.webp'); }
-html.webp .card-henna   { background-image: url('../Wedding/(BG)henna.webp'); }
-html.webp .card-akt     { background-image: url('../Wedding/(BG)TheAkt.webp'); }
-html.webp .card-wedding { background-image: url('../Wedding/(BG)TheWedding.webp'); }
-html.webp .card-walima  { background-image: url('../Wedding/(BG)Walima.webp'); }
-html.webp .left-half    { background-image: url('../Wedding/envelopLeft.webp'); }
-html.webp .right-half   { background-image: url('../Wedding/EnvelopRight.webp'); }
+  min-height: 100vh;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  background-color: #2b3e24;
+  background-image: url('../contents/BG_pic.jpeg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Main Mobile Container */
+.main-container {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0.8rem 0.6rem 2rem 0.6rem;
+  position: relative;
+}
+
+/* Corner Leaf Vines */
+.corner-vine {
+  position: absolute;
+  top: 2px;
+  width: 75px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vine-left { left: 2px; }
+.vine-right { right: 2px; transform: scaleX(-1); }
+
+/* Header Section */
+.header-area {
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+.house-sketch {
+  display: block;
+  margin: 0 auto 0.15rem auto;
+  width: 80px;
+  height: auto;
+}
+
+.sub-script-title {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--green-main);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: -0.2rem;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.main-serif-title {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--green-main);
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Transparent Cream Brush Banner */
+.brush-banner {
+  background: var(--cream-brush);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: inline-block;
+  padding: 0.25rem 1.1rem;
+  border-radius: 25px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  margin-bottom: 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.brush-text {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green-main);
+  white-space: nowrap;
+}
+
+.heart-icon-sub {
+  font-size: 0.95rem;
+  color: var(--green-main);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+/* Event Itinerary - Transparent Box */
+.itinerary-area {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.badge-oval-green {
+  display: inline-block;
+  background: var(--green-main);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.25rem 1.4rem;
+  border-radius: 20px;
+  border: 1.2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+  margin-bottom: -12px;
+}
+
+.table-card-box {
+  background: var(--cream-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.8px solid var(--green-main);
+  border-radius: 14px;
+  padding: 1rem 0.5rem 0.4rem 0.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.itinerary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.itinerary-table th {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--green-main);
+  padding: 0.35rem 0.2rem;
+  border-bottom: 1.2px solid var(--green-main);
+  font-weight: 700;
+}
+
+.itinerary-table td {
+  padding: 0.4rem 0.2rem;
+  border-bottom: 1px solid rgba(50, 70, 37, 0.2);
+  font-size: 0.8rem;
+  color: var(--text-dark);
+}
+
+.itinerary-table tr:last-child td {
+  border-bottom: none;
+}
+
+.time-col {
+  width: 42%;
+  text-align: center;
+  font-weight: 700;
+  color: var(--green-main);
+  border-right: 1.2px solid var(--green-main);
+}
+
+.schedule-col {
+  width: 58%;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 3 Cards Section - Transparent Boxes */
+.cards-grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.card-item-cream {
+  background: var(--cream-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--green-main);
+  border-radius: 12px;
+  padding: 0.45rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.badge-pill-title {
+  background: var(--green-main);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.2rem;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+}
+
+.card-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.4rem 0;
+}
+
+.card-item-list li {
+  position: relative;
+  padding-left: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.card-item-list li::before {
+  content: '🌿';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 0.5rem;
+}
+
+.sketch-illustration {
+  margin-top: auto;
+  text-align: center;
+}
+
+.sketch-svg {
+  width: 32px;
+  height: auto;
+  stroke: var(--green-main);
+  fill: none;
+  stroke-width: 1.2;
+}
+
+/* Entry Fees Card (Transparent Dark Green) */
+.card-item-dark {
+  background: rgba(50, 70, 37, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--green-main);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 0.45rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.ticket-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 0.68rem;
+}
+
+.fees-card-title {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: #ffffff;
+}
+
+.fee-block {
+  margin-bottom: 0.2rem;
+}
+
+.fee-age-label {
+  font-size: 0.62rem;
+  opacity: 0.9;
+  margin-bottom: 0.1rem;
+  line-height: 1.1;
+}
+
+.fee-price-tag {
+  background: var(--cream-card);
+  color: var(--green-main);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-style: italic;
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 10px;
+}
+
+.fee-divider-dash {
+  font-size: 0.6rem;
+  opacity: 0.6;
+  margin: 0.1rem 0;
+}
+
+.fees-disclaimer-note {
+  font-size: 0.55rem;
+  opacity: 0.85;
+  margin-top: auto;
+  line-height: 1.15;
+  font-style: italic;
+}
+
+/* Bottom Script Message */
+.bottom-script-quote {
+  text-align: center;
+  margin-bottom: 1.2rem;
+  position: relative;
+  padding: 0 0.4rem;
+}
+
+.script-text-quote {
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Location Card */
+.location-card-last {
+  text-align: center;
+  background: var(--cream-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.8px solid var(--green-main);
+  border-radius: 16px;
+  padding: 1rem 0.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  margin-bottom: 1rem;
+}
+
+.location-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--green-main);
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.location-card-sub {
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-open-maps {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--green-main);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(50, 70, 37, 0.4);
+  transition: transform 0.2s ease;
+  border: none;
+}
+
+.btn-open-maps:active {
+  transform: scale(0.98);
+}
+
+/* bKash Payment & Contact Card - Same Translucent Cream Style as other cards */
+.bkash-contact-card {
+  text-align: center;
+  background: var(--cream-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.8px solid var(--green-main);
+  border-radius: 16px;
+  padding: 1rem 0.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.bkash-header-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--green-main);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.35rem 1.2rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.bkash-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--green-main);
+  margin-bottom: 0.6rem;
+}
+
+.bkash-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  border-right: 2px solid var(--green-main);
+  padding-right: 0.8rem;
+}
+
+.bkash-number {
+  letter-spacing: 0.5px;
+}
+
+.bkash-actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-copy-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: var(--green-main);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(50, 70, 37, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-copy-num:active {
+  transform: scale(0.96);
+}
